@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class PasswordValidation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter password: ");
+        String password = sc.nextLine();
+
+        StringBuilder errors = new StringBuilder();
+
+        if (password.length() < 8) {
+            errors.append("Password must contain at least 8 characters.\n");
+        }
+
+        boolean upper = false;
+        boolean lower = false;
+        boolean digit = false;
+        boolean special = false;
+
+        for (int i = 0; i < password.length(); i++) {
+            char ch = password.charAt(i);
+
+            if (Character.isUpperCase(ch)) {
+                upper = true;
+            } else if (Character.isLowerCase(ch)) {
+                lower = true;
+            } else if (Character.isDigit(ch)) {
+                digit = true;
+            } else {
+                special = true;
+            }
+        }
+
+        if (!upper) {
+            errors.append("Password must contain an uppercase letter.\n");
+        }
+
+        if (!lower) {
+            errors.append("Password must contain a lowercase letter.\n");
+        }
+
+        if (!digit) {
+            errors.append("Password must contain a digit.\n");
+        }
+
+        if (!special) {
+            errors.append("Password must contain a special character.\n");
+        }
+
+        if (errors.length() == 0) {
+            System.out.println("Valid Password");
+        } else {
+            System.out.println("Invalid Password:");
+            System.out.println(errors);
+        }
+
+        sc.close();
+    }
+}
